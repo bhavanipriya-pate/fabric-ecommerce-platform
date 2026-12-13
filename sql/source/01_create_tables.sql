@@ -40,3 +40,5 @@ CREATE TABLE shop.order_items (
     quantity      INT NOT NULL,
     unit_price    DECIMAL(10,2) NOT NULL
 );
+
+
