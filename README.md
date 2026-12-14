@@ -33,7 +33,7 @@ Microsoft Fabric (Data Factory, Lakehouse, Warehouse, Power BI), PySpark, T-SQL,
 ## Progress
 
 - [x] Phase 0: preparation (Azure setup, repo, architecture)
-- [ ] Phase 1: source systems
+- [x] Phase 1: source systems
 - [ ] Phase 2: Fabric setup
 - [ ] Phase 3: ingestion
 - [ ] Phase 4: transformation
