@@ -1,0 +1,26 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokeCopyJob",
+        "typeProperties": {
+          "copyJobId": "d373de9a-8076-9233-41dd-c4e13a9f5e25",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "externalReferences": {
+          "connection": "ab8fe120-f888-4807-9853-b538f1316a63"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 42,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy SQL tables to bronze",
+        "description": "Full load of shop tables from Azure SQL into lh_bronze",
+        "dependsOn": []
+      }
+    ]
+  }
+}
