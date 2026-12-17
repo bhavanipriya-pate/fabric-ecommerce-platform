@@ -1,6 +1,7 @@
 {
   "properties": {
-    "jobMode": "Batch",
+    "jobMode": "CDC",
+    "fullLoadBehavior": "Truncate",
     "source": {
       "type": "AzureSqlTable",
       "connectionSettings": {
@@ -28,20 +29,30 @@
   },
   "activities": [
     {
-      "id": "b39ef4b5-7219-4612-a364-df666959e92d",
+      "id": "157d3a00-588e-4750-913c-02a4f892a01f",
       "properties": {
         "source": {
           "datasetSettings": {
             "schema": "shop",
             "table": "customers"
           },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "updated_at",
+                "type": "DateTime",
+                "physicalType": "datetime2"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
           "partitionSettings": {
             "partitionOption": "None"
           }
         },
         "destination": {
-          "partitionOption": "None",
-          "writeBehavior": "Overwrite",
+          "writeBehavior": "Append",
           "datasetSettings": {
             "schema": "sql_shop",
             "table": "customers"
@@ -62,20 +73,30 @@
       }
     },
     {
-      "id": "5b946319-4631-4398-b647-826ad68d88a4",
+      "id": "fb7dc533-59e9-4fee-a724-d851c4c40501",
       "properties": {
         "source": {
           "datasetSettings": {
             "schema": "shop",
             "table": "order_items"
           },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "order_item_id",
+                "type": "Int32",
+                "physicalType": "int"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
           "partitionSettings": {
             "partitionOption": "None"
           }
         },
         "destination": {
-          "partitionOption": "None",
-          "writeBehavior": "Overwrite",
+          "writeBehavior": "Append",
           "datasetSettings": {
             "schema": "sql_shop",
             "table": "order_items"
@@ -96,20 +117,30 @@
       }
     },
     {
-      "id": "9df4e9fb-5e23-4591-adcf-b70f29e15c2c",
+      "id": "dbc44ecf-c7eb-422f-b77b-d281c0eee78d",
       "properties": {
         "source": {
           "datasetSettings": {
             "schema": "shop",
             "table": "orders"
           },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "updated_at",
+                "type": "DateTime",
+                "physicalType": "datetime2"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
           "partitionSettings": {
             "partitionOption": "None"
           }
         },
         "destination": {
-          "partitionOption": "None",
-          "writeBehavior": "Overwrite",
+          "writeBehavior": "Append",
           "datasetSettings": {
             "schema": "sql_shop",
             "table": "orders"
@@ -130,20 +161,30 @@
       }
     },
     {
-      "id": "29d90d90-4eb1-435e-9b1a-5252e26379a8",
+      "id": "d3ac97fb-5baf-41cf-b329-06e0adfd9599",
       "properties": {
         "source": {
           "datasetSettings": {
             "schema": "shop",
             "table": "products"
           },
+          "changeDataSettings": {
+            "readMethod": "SnapshotPlusIncremental",
+            "columns": [
+              {
+                "name": "updated_at",
+                "type": "DateTime",
+                "physicalType": "datetime2"
+              }
+            ],
+            "nullWatermarkBehavior": "Skip"
+          },
           "partitionSettings": {
             "partitionOption": "None"
           }
         },
         "destination": {
-          "partitionOption": "None",
-          "writeBehavior": "Overwrite",
+          "writeBehavior": "Append",
           "datasetSettings": {
             "schema": "sql_shop",
             "table": "products"

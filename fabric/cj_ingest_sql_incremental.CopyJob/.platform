@@ -1,11 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
   "metadata": {
-    "type": "DataPipeline",
-    "displayName": "pl_ingest_sql_full"
+    "type": "CopyJob",
+    "displayName": "cj_ingest_sql_incremental"
   },
   "config": {
     "version": "2.0",
-    "logicalId": "ca12e33c-86ac-9ffc-4ea5-6e672cf3c17e"
+    "logicalId": "31eeb5cb-828d-b9f4-460b-e1119e0b5aca"
   }
 }

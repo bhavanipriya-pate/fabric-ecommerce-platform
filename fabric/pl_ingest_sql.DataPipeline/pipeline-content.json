@@ -4,7 +4,7 @@
       {
         "type": "InvokeCopyJob",
         "typeProperties": {
-          "copyJobId": "d373de9a-8076-9233-41dd-c4e13a9f5e25",
+          "copyJobId": "31eeb5cb-828d-b9f4-460b-e1119e0b5aca",
           "workspaceId": "00000000-0000-0000-0000-000000000000"
         },
         "externalReferences": {
@@ -13,12 +13,12 @@
         "policy": {
           "timeout": "0.12:00:00",
           "retry": 2,
-          "retryIntervalInSeconds": 42,
+          "retryIntervalInSeconds": 60,
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Copy SQL tables to bronze",
-        "description": "Full load of shop tables from Azure SQL into lh_bronze",
+        "name": "Incremental copy SQL to bronze",
+        "description": "Incremental of shop tables from Azure SQL into lh_bronze",
         "dependsOn": []
       }
     ]
