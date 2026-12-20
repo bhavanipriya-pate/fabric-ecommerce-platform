@@ -1,0 +1,79 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "RestSource",
+            "requestMethod": "GET",
+            "paginationRules": {
+              "EndCondition:$.products": "Empty",
+              "QueryParameters.{skip}": "RANGE:0:10000:30"
+            },
+            "httpRequestTimeout": "00:01:40",
+            "requestInterval": "00.00:00:00.010",
+            "datasetSettings": {
+              "type": "RestResource",
+              "typeProperties": {
+                "relativeUrl": "products?limit=30&skip={skip}"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "8f9fb6a5-6937-4cf6-bb8b-bf4ba8e488f8"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "JsonSink",
+            "formatSettings": {
+              "type": "JsonWriteSettings",
+              "filePattern": "setOfObjects"
+            },
+            "storeSettings": {
+              "type": "LakehouseWriteSettings"
+            },
+            "datasetSettings": {
+              "type": "Json",
+              "typeProperties": {
+                "location": {
+                  "type": "LakehouseLocation",
+                  "folderPath": {
+                    "value": "@concat('partner_api/products/load_date=', formatDateTime(utcNow(), 'yyyy-MM-dd'))",
+                    "type": "Expression"
+                  },
+                  "fileName": "products.json"
+                }
+              },
+              "schema": {},
+              "linkedService": {
+                "name": "lh_bronze",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "1d08af5d-4fc8-8461-4a3a-9d3f1b0507c9",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Files"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy partner products to bronze",
+        "dependsOn": []
+      }
+    ]
+  }
+}
