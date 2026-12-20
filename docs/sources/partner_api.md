@@ -29,3 +29,8 @@ Nested fields per product: `reviews` (list of objects), `tags` (list), `dimensio
 ## Checks
 
 - Loaded product count must equal `total`; otherwise fail the run.
+
+
+## learned
+- Fabric REST pagination needs a placeholder: relative URL `products?limit=30&skip={skip}` with rule `QueryParameters.{skip}` = `RANGE:0:10000:30`.
+- The pagination form did not save the range values (saved only "RANGE"); set the rule in the activity JSON and check it there.
